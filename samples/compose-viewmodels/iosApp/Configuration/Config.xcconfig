@@ -1,0 +1,7 @@
+TEAM_ID=
+
+PRODUCT_NAME=MetroSample
+PRODUCT_BUNDLE_IDENTIFIER=dev.zacsweers.metro.sample.composeviewmodels.app.MetroApp
+
+CURRENT_PROJECT_VERSION=1
+MARKETING_VERSION=1.0

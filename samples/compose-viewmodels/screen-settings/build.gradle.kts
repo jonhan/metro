@@ -10,6 +10,16 @@ plugins {
 kotlin {
   jvm()
 
+  listOf(
+    iosArm64(),
+    iosSimulatorArm64()
+  ).forEach { iosTarget ->
+    iosTarget.binaries.framework {
+      baseName = "Settings"
+      isStatic = true
+    }
+  }
+
   sourceSets {
     commonMain {
       dependencies {

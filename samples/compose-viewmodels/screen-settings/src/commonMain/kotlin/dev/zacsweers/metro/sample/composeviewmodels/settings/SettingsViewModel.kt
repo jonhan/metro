@@ -8,7 +8,10 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.IntoMap
+import dev.zacsweers.metro.Provides
 import dev.zacsweers.metrox.viewmodel.ManualViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelAssistedFactoryKey
@@ -63,4 +66,13 @@ class SettingsViewModel(@Assisted val userId: String) : ViewModel() {
     /** Custom [CreationExtras.Key] for passing user ID to the ViewModel factory. */
     val UserIdKey = object : CreationExtras.Key<String> {}
   }
+}
+
+@BindingContainer
+object SettingsBindings {
+  @Provides
+  @IntoMap
+  @ViewModelAssistedFactoryKey(SettingsViewModel::class)
+  fun providesHomeViewmodel(factory: SettingsViewModel.Factory): SettingsViewModel.Factory =
+    factory
 }

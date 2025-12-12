@@ -10,6 +10,16 @@ plugins {
 kotlin {
   jvm()
 
+  listOf(
+    iosArm64(),
+    iosSimulatorArm64()
+  ).forEach { iosTarget ->
+    iosTarget.binaries.framework {
+      baseName = "Details"
+      isStatic = true
+    }
+  }
+
   sourceSets {
     commonMain.dependencies {
       api("dev.zacsweers.metro:metrox-viewmodel-compose")
